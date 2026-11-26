@@ -660,13 +660,24 @@ export const tableFee = (technique: Technique, position: Position) => customizat
 
 export const company = {
   name: "Expressão Uniformes",
-  whatsapp: "5500000000000", // TODO: número oficial do cliente
-  phone: "(00) 0000-0000",
+  legalName: "Expressao Uniformes LTDA",
+  cnpj: "29.404.938/0001-59",
+  whatsapp: "5511952027707",
+  phone: "(11) 95202-7707",
   email: "contato@expressaouniformes.com.br",
-  instagram: "https://instagram.com/expressaouniformes",
-  address: "Endereço da fábrica — a confirmar",
+  instagram: "https://www.instagram.com/expressaouniformes/",
+  facebook: "https://www.facebook.com/espressaouniformes",
+  address: "R. Jean Anastace Kovelis, 1799 – Portal dos Ipês (Polvilho), Cajamar – SP",
+  /** endereço separado (dados estruturados para o Google) */
+  street: "R. Jean Anastace Kovelis, 1799",
+  district: "Portal dos Ipês (Polvilho)",
+  city: "Cajamar",
+  state: "SP",
   hours: "Seg. a sex., 8h às 18h",
 };
+
+/** Mensagem padrão do WhatsApp nos botões gerais do site. */
+export const WHATSAPP_DEFAULT_TEXT = "Olá, vim pelo site e quero um orçamento.";
 
 export const whatsappLink = (text: string) =>
   `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;

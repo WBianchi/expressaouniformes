@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Factory, ArrowRight, ChevronRight, FileCheck2, Heart, LogIn, LogOut, Package, Sparkles, UserRound } from "lucide-react";
-import { categories, company, whatsappLink } from "@/lib/catalog";
+import { categories, company, whatsappLink, WHATSAPP_DEFAULT_TEXT } from "@/lib/catalog";
 import { useStore } from "@/components/store/StoreProvider";
 import { Drawer } from "@/components/ui/Drawer";
 import { CategoryIcon } from "@/components/ui/primitives";
@@ -113,7 +113,7 @@ export function MobileMenu() {
           <ThemeSegment />
         </section>
 
-        <a className={`btn btn-whatsapp btn-block ${s.wa}`} href={whatsappLink("Olá! Vim pelo site e gostaria de falar com um consultor.")} target="_blank" rel="noopener noreferrer">
+        <a className={`btn btn-whatsapp btn-block ${s.wa}`} href={whatsappLink(WHATSAPP_DEFAULT_TEXT)} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon size={20} /> Falar com um consultor <ArrowRight size={18} />
         </a>
         <p className={s.hours}>{company.hours}</p>

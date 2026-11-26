@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site-url";
 import { BadgeCheck, ChevronRight, ClipboardList, Factory, MessageCircle, ShoppingBag, Truck } from "lucide-react";
 import { company, fabricText, getCategory, getColor, inStock, money, products, whatsappLink, type Product } from "@/lib/catalog";
 import { offPercent, PIX_DISCOUNT } from "@/lib/pricing";
@@ -17,7 +18,7 @@ import { productRef, ProductSpecs, specRows } from "./ProductSpecs";
 import { RecentlyViewed } from "./RecentlyViewed";
 import s from "@/components/lp/Landing.module.css";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://expressaouniformes.vercel.app";
+const SITE = SITE_URL;
 
 /**
  * Página do produto no formato de marketplace (Magalu), a mesma para todos os produtos:

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contato" },
 };
 
-const phoneHref = `tel:+${company.phone.replace(/\D/g, "")}`;
+const phoneHref = `tel:+55${company.phone.replace(/\D/g, "")}`;
 
 const channels: { icon: LucideIcon; label: string; value: string; hint: string; href?: string; external?: boolean; tone: string }[] = [
   {
@@ -95,7 +95,7 @@ export default function ContactPage() {
               </div>
               <a
                 className="btn btn-sm btn-outline"
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.name)}`}
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${company.street}, ${company.city} - ${company.state}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -29,9 +29,18 @@ const jsonLd = {
     {
       "@type": "Organization",
       name: company.name,
+      legalName: company.legalName,
+      taxID: company.cnpj,
       email: company.email,
-      telephone: company.phone,
-      sameAs: [company.instagram],
+      telephone: `+55 ${company.phone}`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: company.street,
+        addressLocality: company.city,
+        addressRegion: company.state,
+        addressCountry: "BR",
+      },
+      sameAs: [company.instagram, company.facebook],
       logo: "/images/logo-on-light.png",
     },
     {

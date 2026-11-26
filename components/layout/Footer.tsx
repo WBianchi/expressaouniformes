@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Clock, Instagram, Lock, Mail, MapPin, Phone, ShieldCheck, BadgeCheck, ChevronDown } from "lucide-react";
-import { categories, company, whatsappLink } from "@/lib/catalog";
+import { Clock, Facebook, Instagram, Lock, Mail, MapPin, Phone, ShieldCheck, BadgeCheck, ChevronDown } from "lucide-react";
+import { categories, company, whatsappLink, WHATSAPP_DEFAULT_TEXT } from "@/lib/catalog";
 import { CategoryIcon } from "@/components/ui/primitives";
 import { Logo } from "./Logo";
 import { BarcodeIcon, CardIcon, PixIcon, WhatsAppIcon } from "./icons";
@@ -47,12 +47,12 @@ function Contact() {
   return (
     <ul className={s.contact}>
       <li>
-        <a href={whatsappLink("Olá! Vim pelo site.")} target="_blank" rel="noopener noreferrer">
+        <a href={whatsappLink(WHATSAPP_DEFAULT_TEXT)} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon size={17} /> WhatsApp
         </a>
       </li>
       <li>
-        <a href={`tel:${company.phone.replace(/\D/g, "")}`}>
+        <a href={`tel:+55${company.phone.replace(/\D/g, "")}`}>
           <Phone size={16} strokeWidth={1.75} /> {company.phone}
         </a>
       </li>
@@ -105,7 +105,10 @@ export function Footer() {
             <a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da Expressão Uniformes">
               <Instagram size={19} strokeWidth={1.75} />
             </a>
-            <a href={whatsappLink("Olá! Vim pelo site.")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Expressão Uniformes">
+            <a href={company.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook da Expressão Uniformes">
+              <Facebook size={19} strokeWidth={1.75} />
+            </a>
+            <a href={whatsappLink(WHATSAPP_DEFAULT_TEXT)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Expressão Uniformes">
               <WhatsAppIcon size={19} />
             </a>
             <a href={`mailto:${company.email}`} aria-label="E-mail da Expressão Uniformes">
@@ -191,7 +194,7 @@ export function Footer() {
       <div className={s.bottom}>
         <div className={`container ${s.bottomInner}`}>
           <p>
-            © {year} {company.name}. Todos os direitos reservados. · CNPJ 00.000.000/0001-00 (a confirmar)
+            © {year} {company.legalName} · CNPJ {company.cnpj} · {company.address}. Todos os direitos reservados.
           </p>
           <nav aria-label="Legal" className={s.legal}>
             <Link href="/privacidade">Privacidade</Link>

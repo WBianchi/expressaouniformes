@@ -25,7 +25,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
           controladora dos dados, nos termos da Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018).
         </p>
         <p>
-          Endereço: {company.address}. Contato: <a href={`mailto:${company.email}`}>{company.email}</a>.
+          {company.legalName}, CNPJ {company.cnpj}. Endereço: {company.address}. Contato: <a href={`mailto:${company.email}`}>{company.email}</a>.
         </p>
       </>
     ),

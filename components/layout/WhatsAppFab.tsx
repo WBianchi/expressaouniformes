@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { whatsappLink } from "@/lib/catalog";
+import { whatsappLink, WHATSAPP_DEFAULT_TEXT } from "@/lib/catalog";
 import { WhatsAppIcon } from "./icons";
 import s from "./WhatsAppFab.module.css";
 
@@ -19,7 +19,7 @@ export function WhatsAppFab() {
     <a
       className={s.fab}
       data-peek={peek || undefined}
-      href={whatsappLink("Olá! Vim pelo site e gostaria de falar com um consultor.")}
+      href={whatsappLink(WHATSAPP_DEFAULT_TEXT)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Fale com um consultor pelo WhatsApp"

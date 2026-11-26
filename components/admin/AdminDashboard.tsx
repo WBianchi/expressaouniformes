@@ -50,6 +50,7 @@ import { CustomizationPricesAdmin } from "./CustomizationPricesAdmin";
 import { ListingsAdmin } from "./ListingsAdmin";
 import { ArtQueue, ItemArt, artApproved, needsArt } from "./ArtQueue";
 import { LeadsAdmin } from "./LeadsAdmin";
+import { AnalyticsAdmin } from "./AnalyticsAdmin";
 import type { AdminLead } from "@/lib/lead-admin-types";
 import type { CategoryPhotos, ClientLogo } from "@/lib/site-media";
 import type { SiteContent } from "@/lib/site-content";
@@ -62,7 +63,7 @@ const navigation = [
   ["Produção", Factory],
   ["Leads", UserPlus],
   ["Clientes", Users],
-  ["Tráfego", ChartNoAxesCombined],
+  ["Analytics", ChartNoAxesCombined],
   ["Banners", Image],
   ["Categorias", LayoutGrid],
   ["Logos de clientes", Building2],
@@ -167,9 +168,9 @@ const moduleInfo: Record<string, [string, string]> = {
     "Uma visão de cada parceria",
     "Cadastro, contatos, histórico de pedidos e recompra.",
   ],
-  Tráfego: [
+  Analytics: [
     "Entenda como sua loja é encontrada",
-    "Integração de analytics ainda não conectada.",
+    "Visitas, origens, cliques e vendas do site.",
   ],
   Banners: [
     "Sua vitrine, sempre atualizada",
@@ -679,6 +680,8 @@ export default function AdminDashboard({
             </>
           ) : active === "Leads" ? (
             <LeadsAdmin leads={leads} />
+          ) : active === "Analytics" ? (
+            <AnalyticsAdmin enabled={integrations.database} />
           ) : active === "Logos de clientes" ? (
             <ClientLogosAdmin logos={clientLogos} />
           ) : active === "Banners" ? (

@@ -14,6 +14,7 @@ import {
   } from "lucide-react";
 import { getCategory, inStock, whatsappLink, type Product } from "@/lib/catalog";
 import { ProductCard } from "@/components/ui/ProductCard";
+import { track } from "@/lib/analytics-client";
 import { Drawer } from "@/components/ui/Drawer";
 import { CategoryIcon } from "@/components/ui/primitives";
 import { FilterPanel } from "./FilterPanel";
@@ -81,6 +82,19 @@ export default function Catalog({ initial }: { initial: Filters }) {
   };
 
   const results = useMemo(() => applyFilters(filters), [filters]);
+  // analytics: termo buscado (busca do cabeçalho que cai aqui ou digitado na loja), depois que a pessoa para de digitar
+  const term = filters.q.trim().replace(/\s+/g, " ").slice(0, 60);
+  const searched = useRef("");
+  const resultCount = results.length;
+  useEffect(() => {
+    // termo com cara de e-mail ou telefone não vai para o analytics
+    if (term.length < 2 || term.toLowerCase() === searched.current || /@|\d[\d\s().-]{6,}\d/.test(term)) return;
+    const t = window.setTimeout(() => {
+      searched.current = term.toLowerCase();
+      track("search", { props: { q: term, results: resultCount } });
+    }, 1200);
+    return () => window.clearTimeout(t);
+  }, [term, resultCount]);
   // em estoque primeiro; a ordenação escolhida vale dentro de cada grupo
   const sorted = [...results.filter(inStock), ...results.filter((p) => !inStock(p))];
   const active = countActive(filters);

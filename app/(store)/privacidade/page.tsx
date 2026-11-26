@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacidade" },
 };
 
-const UPDATED = "outubro de 2026";
+const UPDATED = "novembro de 2026";
 
 const sections: { id: string; title: string; body: ReactNode }[] = [
   {
@@ -109,11 +109,19 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
     id: "cookies",
     title: "Cookies e armazenamento local",
     body: (
-      <p>
-        Usamos o armazenamento local do navegador para lembrar o seu carrinho, favoritos e preferência de tema (claro ou escuro), e cookies estritamente necessários
-        para manter a sua sessão. Caso passemos a usar ferramentas de análise ou publicidade, isso será informado aqui e, quando exigido, solicitaremos o seu
-        consentimento. Você pode limpar esses dados nas configurações do navegador.
-      </p>
+      <>
+        <p>
+          Usamos o armazenamento local do navegador para lembrar o seu carrinho, favoritos e preferência de tema (claro ou escuro), e cookies estritamente
+          necessários para manter a sua sessão.
+        </p>
+        <p>
+          Também temos uma <b>estatística de visitas própria</b>, para entender como o site é usado e melhorá-lo: contamos de forma anônima as páginas vistas, os
+          cliques em botões e links, quanto da página foi rolada e o tempo que ela ficou na tela. Para isso o navegador guarda um <b>código aleatório</b>, que não
+          identifica você. Não registramos IP, nome, e-mail, telefone nem o que é digitado nos formulários. O local é aproximado (estado e cidade), informado pela
+          hospedagem do site. Esses dados são só nossos: não usamos ferramentas de terceiros nem os compartilhamos.
+        </p>
+        <p>Você pode limpar esses dados a qualquer momento nas configurações do navegador.</p>
+      </>
     ),
   },
   {

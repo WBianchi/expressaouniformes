@@ -12,6 +12,7 @@ import { LogoMockup } from "@/components/product/LogoMockup";
 import { LogoUpload } from "@/components/product/LogoUpload";
 import { logoThumbs, useBrandLogos } from "@/components/product/useBrandLogo";
 import { Stepper, Swatches } from "@/components/ui/primitives";
+import { track } from "@/lib/analytics-client";
 import { useQuote } from "./useQuote";
 import s from "./Quote.module.css";
 
@@ -92,6 +93,7 @@ export function QuoteBuilder({ initial }: { initial?: string }) {
       formRef.current?.querySelector<HTMLElement>("[aria-invalid]")?.focus();
       return;
     }
+    track("quote_submit", { props: { items: items.length, qty: total } });
     window.open(whatsappLink(quoteRequestMessage(items, company, Object.fromEntries(Object.entries(logos).map(([p, l]) => [p, l.name])))), "_blank", "noopener,noreferrer");
     setSent(true);
   }

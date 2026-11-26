@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, BadgeCheck, Factory, Loader2, MessageCircle, ShoppingBag, TriangleAlert } from "lucide-react";
 import { getProduct, inStock, products, whatsappLink } from "@/lib/catalog";
 import { leadSchema } from "@/lib/lead";
@@ -15,6 +15,7 @@ import {
   type QualifyAnswers,
 } from "@/lib/qualify";
 import { CUSTOM_MIN_QTY, STOCK_MIN_QTY } from "@/lib/quote";
+import { track } from "@/lib/analytics-client";
 import s from "./Qualify.module.css";
 
 const maskPhone = (v: string) => {
@@ -45,7 +46,15 @@ export function QualifyFlow({ product: fixed, source, onNavigate }: { product?: 
     const own = product?.techniques ?? [];
     return artTechniques.filter((t) => t.id === "nao-sei" || own.some((x) => x.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "") === t.id));
   }, [product]);
-  const set = (patch: Partial<QualifyAnswers>) => setA((cur) => ({ ...cur, ...patch }));
+  const started = useRef(false);
+  const set = (patch: Partial<QualifyAnswers>) => {
+    // primeira resposta do questionário (analytics)
+    if (!started.current) {
+      started.current = true;
+      track("qualify_start", { props: { source: source.slice(0, 60) } });
+    }
+    setA((cur) => ({ ...cur, ...patch }));
+  };
   const ready = isQualified(a) && route !== "minimo";
 
   const simulatorHref = product
@@ -74,7 +83,8 @@ export function QualifyFlow({ product: fixed, source, onNavigate }: { product?: 
       setErrors({});
       setSending(true);
       // o contato é só para retorno; se a gravação falhar, o cliente segue mesmo assim
-      await fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(r.data) }).catch(() => null);
+      const res = await fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(r.data) }).catch(() => null);
+      if (res?.ok) track("lead_submit", { props: { route, qty: a.qty, product: product.slug } });
       setSending(false);
     }
     setDone(true);

@@ -7,9 +7,12 @@ import {
   type CartLine,
   type Coupon,
   type ShippingOption,
+  lineQuantity,
+  lineTotal,
   totals,
   validateCoupon,
 } from "@/lib/pricing";
+import { track } from "@/lib/analytics-client";
 import { fetchShippingQuote, shippingSignature } from "@/lib/shipping-client";
 
 export type Drawer = "cart" | "favorites" | "menu" | "search" | null;
@@ -182,6 +185,7 @@ export default function StoreProvider({ edits, children }: { edits: CatalogEdits
         return false;
       }
       setCart((c) => [...c, full]);
+      track("add_to_cart", { value: lineTotal(full), props: { slug: line.slug, qty: lineQuantity(full) } });
       const p = getProduct(line.slug);
       toast.success(`${p?.name} adicionado ao carrinho`, {
         action: { label: "Ver carrinho", onClick: () => setDrawer("cart") },
@@ -239,6 +243,7 @@ export default function StoreProvider({ edits, children }: { edits: CatalogEdits
     toggleFavorite(slug) {
       const has = favorites.includes(slug);
       setFavorites((f) => (has ? f.filter((s) => s !== slug) : [...f, slug]));
+      if (!has) track("favorite_add", { props: { slug } });
       toast(has ? "Removido dos favoritos" : "Salvo nos favoritos", {
         action: has ? undefined : { label: "Ver", onClick: () => setDrawer("favorites") },
       });

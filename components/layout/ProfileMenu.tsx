@@ -46,6 +46,7 @@ export function ProfileMenu() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="profile-menu"
+        data-track-label="Menu da conta"
         onClick={() => setOpen((o) => !o)}
       >
         <span className={s.avatar} data-user={profile ? true : undefined}>

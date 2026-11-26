@@ -22,6 +22,7 @@ import {
   User,
 } from "lucide-react";
 import { money } from "@/lib/catalog";
+import { track } from "@/lib/analytics-client";
 import { PIX_DISCOUNT, maxInstallments, totals as cartTotals } from "@/lib/pricing";
 import {
   type CheckoutResponse,
@@ -167,6 +168,13 @@ export function CheckoutFlow() {
   }, [cart, coupon, storeCep, shipping, shippingOptions, method, installments]);
 
   const base = useMemo(() => cartTotals(cart, coupon, shipping), [cart, coupon, shipping]);
+  // analytics: abriu o checkout com itens (uma vez por visita à página)
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (!ready || !cart.length || checkoutTracked.current) return;
+    checkoutTracked.current = true;
+    track("checkout_start", { value: base.subtotal, props: { items: cart.length, qty: base.items } });
+  }, [ready, cart.length, base.subtotal, base.items]);
   const maxInst = maxInstallments(base.total);
   useEffect(() => {
     if (installments > maxInst) setInstallments(maxInst);

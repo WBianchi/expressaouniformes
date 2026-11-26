@@ -13,6 +13,7 @@ import { getColor, inStock, tintFor, type Position, type Product, type Technique
 import { toCatalogTechnique, type ArtTechnique } from "@/lib/qualify";
 import { availablePositions, logoSpots, type Placement, type Placements } from "@/lib/mockup";
 import { Swatches } from "@/components/ui/primitives";
+import { track } from "@/lib/analytics-client";
 import { LogoMockup, usePiecePhoto } from "./LogoMockup";
 import type { LogoValue } from "./LogoUpload";
 import { QuoteBuyBox } from "./QuoteBuyBox";
@@ -88,6 +89,11 @@ export function ProductTop({ product }: { product: Product }) {
     if (t && product.techniques.includes(t)) setTechnique(t);
   }, [product.colors, product.techniques]);
 
+  // analytics: abriu o simulador deste produto
+  useEffect(() => {
+    track("simulator_open", { props: { slug: product.slug } });
+  }, [product.slug]);
+
   const include = (pos: Position) => setPositions((cur) => (cur.includes(pos) ? cur : available.filter((p) => p === pos || cur.includes(p))));
   const exclude = (pos: Position) => setPositions((cur) => cur.filter((p) => p !== pos));
 
@@ -102,6 +108,7 @@ export function ProductTop({ product }: { product: Product }) {
   const onLogo = (pos: Position, next: LogoValue) => {
     // logo nova (ou trocada) começa no lugar padrão (no peito; nas costas, no alto), num tamanho que cabe
     if (next?.thumb !== logos[pos]?.thumb) onPlace(pos, null);
+    if (next && next.thumb !== logos[pos]?.thumb) track("logo_upload", { props: { slug: product.slug, position: pos } });
     setLogo(pos, next);
     if (next) include(pos);
   };
@@ -133,7 +140,15 @@ export function ProductTop({ product }: { product: Product }) {
           </div>
           <div className={x.colors}>
             <h2 className={x.label}>Cores disponíveis</h2>
-            <Swatches ids={product.colors} value={color} onChange={setColor} size="lg" />
+            <Swatches
+              ids={product.colors}
+              value={color}
+              onChange={(c) => {
+                if (c !== color) track("color_select", { props: { color: c, slug: product.slug } });
+                setColor(c);
+              }}
+              size="lg"
+            />
             <span className={x.colorName}>{colorName}</span>
           </div>
         </div>

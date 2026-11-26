@@ -22,6 +22,7 @@ import {
 import { money } from "@/lib/catalog";
 import { positionsLabel, type CheckoutResponse, type StoredOrder } from "@/lib/orders";
 import { getProduct } from "@/lib/catalog";
+import { trackOnce } from "@/lib/analytics-client";
 import { SafeImage } from "@/components/ui/primitives";
 import { readCompletedOrder, readStoredOrder, updateStoredOrderStatus } from "./orderStorage";
 import { useOrderStatus } from "./useOrderStatus";
@@ -74,8 +75,15 @@ export function OrderConfirmation({ id }: { id: string }) {
 
   useEffect(() => {
     const full = readCompletedOrder(id);
+    const basic = full ? null : readStoredOrder(id);
+    // analytics: compra finalizada, uma vez só por pedido (o id fica guardado no navegador).
+    // Pedido antigo aberto pela área do cliente não conta de novo.
+    const recent = (at?: string) => Date.now() - Date.parse(at ?? "") < 24 * 3600_000;
+    if (full && recent(full.createdAt))
+      trackOnce(`purchase:${id}`, "purchase", { value: full.quote.chargeTotal, props: { method: full.payment.method, demo: !!full.demo } });
+    else if (basic && recent(basic.createdAt))
+      trackOnce(`purchase:${id}`, "purchase", { value: basic.total, props: { method: basic.payment?.method ?? "", demo: !!basic.demo } });
     if (full) return setState({ kind: "full", order: full });
-    const basic = readStoredOrder(id);
     setState(basic ? { kind: "basic", order: basic } : { kind: "missing" });
   }, [id]);
 

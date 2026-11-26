@@ -3,6 +3,7 @@ import Link from "next/link";
 import { createContext, useContext, useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { getColor, tintFor } from "@/lib/catalog";
 import { Swatches } from "@/components/ui/primitives";
+import { track } from "@/lib/analytics-client";
 import s from "./Landing.module.css";
 
 type LpColor = { color: string; setColor: (id: string) => void; tint: string | null };
@@ -40,7 +41,15 @@ export function LpVariants({ colors, sizes }: { colors: string[]; sizes: string[
         <p className={s.varLabel}>
           Cor: <b>{getColor(color)?.name}</b> <span className={s.varCount}>· {colors.length} cores para fabricação</span>
         </p>
-        <Swatches ids={shown} value={color} onChange={setColor} size="md" />
+        <Swatches
+          ids={shown}
+          value={color}
+          onChange={(c) => {
+            if (c !== color) track("color_select", { props: { color: c } });
+            setColor(c);
+          }}
+          size="md"
+        />
         {colors.length > 14 && (
           <button type="button" className={s.more} onClick={() => setAll((v) => !v)}>
             {all ? "Mostrar menos cores" : `Ver todas as ${colors.length} cores`}
